@@ -1,0 +1,323 @@
+[
+  {
+    "category_name": "Rice and grains",
+    "name_en": "Steamed white rice",
+    "name_bn": "সাদা ভাত",
+    "food_type": "prepared_food",
+    "food_state": "cooked",
+    "cooking_method": "boiled",
+    "verification_status": "pending_review",
+    "aliases": [
+      {"alias": "Bhat", "language": "en"},
+      {"alias": "ভাত", "language": "bn"}
+    ],
+    "servings": [
+      {"label_en": "1 cup cooked", "label_bn": "১ কাপ", "unit": "cup", "quantity": 1, "grams_equivalent": 158, "is_verified_weight": false},
+      {"label_en": "1 medium plate", "label_bn": "১ মাঝারি প্লেট", "unit": "bowl", "quantity": 1, "grams_equivalent": 250, "is_verified_weight": false}
+    ]
+  },
+  {
+    "category_name": "Lentils and pulses",
+    "name_en": "Masoor dal (red lentil soup)",
+    "name_bn": "মসুর ডাল",
+    "food_type": "prepared_food",
+    "food_state": "cooked",
+    "cooking_method": "boiled",
+    "verification_status": "pending_review",
+    "aliases": [
+      {"alias": "Dal", "language": "en"},
+      {"alias": "ডাল", "language": "bn"}
+    ],
+    "servings": [
+      {"label_en": "1 medium bowl", "label_bn": "১ মাঝারি বাটি", "unit": "bowl", "quantity": 1, "grams_equivalent": 180, "is_verified_weight": false}
+    ]
+  },
+  {
+    "category_name": "Traditional Bangladeshi foods",
+    "name_en": "Bhuna khichuri",
+    "name_bn": "ভুনা খিচুড়ি",
+    "food_type": "mixed_dish",
+    "food_state": "cooked",
+    "cooking_method": "pan_cooked",
+    "verification_status": "pending_review",
+    "aliases": [
+      {"alias": "Khichuri", "language": "en"},
+      {"alias": "খিচুড়ি", "language": "bn"}
+    ],
+    "servings": [
+      {"label_en": "1 medium plate", "label_bn": "১ মাঝারি প্লেট", "unit": "bowl", "quantity": 1, "grams_equivalent": 280, "is_verified_weight": false}
+    ]
+  },
+  {
+    "category_name": "Traditional Bangladeshi foods",
+    "name_en": "Kacchi biryani",
+    "name_bn": "কাচ্চি বিরিয়ানি",
+    "food_type": "mixed_dish",
+    "food_state": "cooked",
+    "cooking_method": "dum",
+    "verification_status": "pending_review",
+    "aliases": [
+      {"alias": "Mutton biryani", "language": "en"},
+      {"alias": "বিরিয়ানি", "language": "bn"}
+    ],
+    "servings": [
+      {"label_en": "1 plate", "label_bn": "১ প্লেট", "unit": "bowl", "quantity": 1, "grams_equivalent": 350, "is_verified_weight": false}
+    ]
+  },
+  {
+    "category_name": "Traditional Bangladeshi foods",
+    "name_en": "Chicken tehari",
+    "name_bn": "চিকেন তেহারি",
+    "food_type": "mixed_dish",
+    "food_state": "cooked",
+    "cooking_method": "dum",
+    "verification_status": "pending_review",
+    "aliases": [
+      {"alias": "Tehari", "language": "en"},
+      {"alias": "তেহারি", "language": "bn"}
+    ],
+    "servings": [
+      {"label_en": "1 plate", "label_bn": "১ প্লেট", "unit": "bowl", "quantity": 1, "grams_equivalent": 320, "is_verified_weight": false}
+    ]
+  },
+  {
+    "category_name": "Fish and seafood",
+    "name_en": "Rui fish curry",
+    "name_bn": "রুই মাছের ঝোল",
+    "food_type": "mixed_dish",
+    "food_state": "cooked",
+    "cooking_method": "curry",
+    "verification_status": "pending_review",
+    "aliases": [
+      {"alias": "Rohu curry", "language": "en"},
+      {"alias": "রুই মাছ", "language": "bn"}
+    ],
+    "servings": [
+      {"label_en": "1 piece with gravy", "label_bn": "১ টুকরা ঝোলসহ", "unit": "piece", "quantity": 1, "grams_equivalent": 140, "is_verified_weight": false}
+    ]
+  },
+  {
+    "category_name": "Fish and seafood",
+    "name_en": "Ilish bhuna (Hilsa curry)",
+    "name_bn": "ইলিশ ভুনা",
+    "food_type": "mixed_dish",
+    "food_state": "cooked",
+    "cooking_method": "bhuna",
+    "verification_status": "pending_review",
+    "aliases": [
+      {"alias": "Shorshe ilish", "language": "en"},
+      {"alias": "সর্ষে ইলিশ", "language": "bn"}
+    ],
+    "servings": [
+      {"label_en": "1 piece", "label_bn": "১ টুকরা", "unit": "piece", "quantity": 1, "grams_equivalent": 120, "is_verified_weight": false}
+    ]
+  },
+  {
+    "category_name": "Meat and poultry",
+    "name_en": "Chicken curry (deshi style)",
+    "name_bn": "মুরগির মাংস ভুনা",
+    "food_type": "mixed_dish",
+    "food_state": "cooked",
+    "cooking_method": "curry",
+    "verification_status": "pending_review",
+    "aliases": [
+      {"alias": "Murgi bhuna", "language": "en"},
+      {"alias": "মুরগির ঝোল", "language": "bn"}
+    ],
+    "servings": [
+      {"label_en": "1 bowl (2 pieces)", "label_bn": "১ বাটি (২ টুকরা)", "unit": "bowl", "quantity": 1, "grams_equivalent": 180, "is_verified_weight": false}
+    ]
+  },
+  {
+    "category_name": "Meat and poultry",
+    "name_en": "Beef bhuna",
+    "name_bn": "গরুর মাংস ভুনা",
+    "food_type": "mixed_dish",
+    "food_state": "cooked",
+    "cooking_method": "bhuna",
+    "verification_status": "pending_review",
+    "aliases": [
+      {"alias": "Goru bhuna", "language": "en"},
+      {"alias": "গরুর গোশত", "language": "bn"}
+    ],
+    "servings": [
+      {"label_en": "1 bowl", "label_bn": "১ বাটি", "unit": "bowl", "quantity": 1, "grams_equivalent": 160, "is_verified_weight": false}
+    ]
+  },
+  {
+    "category_name": "Eggs",
+    "name_en": "Boiled egg",
+    "name_bn": "ডিম সেদ্ধ",
+    "food_type": "prepared_food",
+    "food_state": "cooked",
+    "cooking_method": "boiled",
+    "verification_status": "pending_review",
+    "aliases": [
+      {"alias": "Dim sheddho", "language": "en"},
+      {"alias": "সেদ্ধ ডিম", "language": "bn"}
+    ],
+    "servings": [
+      {"label_en": "1 large egg", "label_bn": "১টি ডিম", "unit": "piece", "quantity": 1, "grams_equivalent": 50, "is_verified_weight": false}
+    ]
+  },
+  {
+    "category_name": "Eggs",
+    "name_en": "Egg omelette (deshi style)",
+    "name_bn": "ডিম ভাজা",
+    "food_type": "prepared_food",
+    "food_state": "cooked",
+    "cooking_method": "fried",
+    "verification_status": "pending_review",
+    "aliases": [
+      {"alias": "Dim bhaja", "language": "en"},
+      {"alias": "অমলেট", "language": "bn"}
+    ],
+    "servings": [
+      {"label_en": "1 egg omelette", "label_bn": "১টি ডিম ভাজা", "unit": "piece", "quantity": 1, "grams_equivalent": 65, "is_verified_weight": false}
+    ]
+  },
+  {
+    "category_name": "Breads and bakery",
+    "name_en": "Whole wheat roti",
+    "name_bn": "আটার রুটি",
+    "food_type": "prepared_food",
+    "food_state": "cooked",
+    "cooking_method": "tawa_baked",
+    "verification_status": "pending_review",
+    "aliases": [
+      {"alias": "Ruti", "language": "en"},
+      {"alias": "রুটি", "language": "bn"}
+    ],
+    "servings": [
+      {"label_en": "1 medium roti", "label_bn": "১টি মাঝারি রুটি", "unit": "piece", "quantity": 1, "grams_equivalent": 40, "is_verified_weight": false}
+    ]
+  },
+  {
+    "category_name": "Breads and bakery",
+    "name_en": "Plain paratha",
+    "name_bn": "পরোটা",
+    "food_type": "prepared_food",
+    "food_state": "cooked",
+    "cooking_method": "pan_fried",
+    "verification_status": "pending_review",
+    "aliases": [
+      {"alias": "Porota", "language": "en"},
+      {"alias": "পরোটা", "language": "bn"}
+    ],
+    "servings": [
+      {"label_en": "1 piece", "label_bn": "১টি পরোটা", "unit": "piece", "quantity": 1, "grams_equivalent": 75, "is_verified_weight": false}
+    ]
+  },
+  {
+    "category_name": "Traditional Bangladeshi foods",
+    "name_en": "Aloo bharta (mashed potato)",
+    "name_bn": "আলু ভর্তা",
+    "food_type": "prepared_food",
+    "food_state": "cooked",
+    "cooking_method": "mashed",
+    "verification_status": "pending_review",
+    "aliases": [
+      {"alias": "Alu vorta", "language": "en"},
+      {"alias": "আলু ভর্তা", "language": "bn"}
+    ],
+    "servings": [
+      {"label_en": "1 serving scoop", "label_bn": "১ চামচ/গোল্লা", "unit": "spoon", "quantity": 1, "grams_equivalent": 60, "is_verified_weight": false}
+    ]
+  },
+  {
+    "category_name": "Traditional Bangladeshi foods",
+    "name_en": "Begun bhaja (fried eggplant)",
+    "name_bn": "বেগুন ভাজা",
+    "food_type": "prepared_food",
+    "food_state": "cooked",
+    "cooking_method": "pan_fried",
+    "verification_status": "pending_review",
+    "aliases": [
+      {"alias": "Begun vaja", "language": "en"},
+      {"alias": "বেগুন ভাজি", "language": "bn"}
+    ],
+    "servings": [
+      {"label_en": "1 slice", "label_bn": "১ টুকরা", "unit": "slice", "quantity": 1, "grams_equivalent": 50, "is_verified_weight": false}
+    ]
+  },
+  {
+    "category_name": "Vegetables",
+    "name_en": "Mixed vegetable bhaji",
+    "name_bn": "সবজি ভাজি",
+    "food_type": "mixed_dish",
+    "food_state": "cooked",
+    "cooking_method": "stir_fried",
+    "verification_status": "pending_review",
+    "aliases": [
+      {"alias": "Sobji bhaji", "language": "en"},
+      {"alias": "ভাজি", "language": "bn"}
+    ],
+    "servings": [
+      {"label_en": "1 bowl", "label_bn": "১ বাটি", "unit": "bowl", "quantity": 1, "grams_equivalent": 130, "is_verified_weight": false}
+    ]
+  },
+  {
+    "category_name": "Vegetables",
+    "name_en": "Lal shak (red amaranth stir-fry)",
+    "name_bn": "লাল শাক ভাজি",
+    "food_type": "prepared_food",
+    "food_state": "cooked",
+    "cooking_method": "stir_fried",
+    "verification_status": "pending_review",
+    "aliases": [
+      {"alias": "Shak", "language": "en"},
+      {"alias": "শাক", "language": "bn"}
+    ],
+    "servings": [
+      {"label_en": "1 bowl", "label_bn": "১ বাটি", "unit": "bowl", "quantity": 1, "grams_equivalent": 100, "is_verified_weight": false}
+    ]
+  },
+  {
+    "category_name": "Snacks and street foods",
+    "name_en": "Singara",
+    "name_bn": "সিঙ্গারা",
+    "food_type": "prepared_food",
+    "food_state": "cooked",
+    "cooking_method": "deep_fried",
+    "verification_status": "pending_review",
+    "aliases": [
+      {"alias": "Bangladeshi samosa", "language": "en"},
+      {"alias": "সিঙাড়া", "language": "bn"}
+    ],
+    "servings": [
+      {"label_en": "1 piece", "label_bn": "১টি সিঙ্গারা", "unit": "piece", "quantity": 1, "grams_equivalent": 55, "is_verified_weight": false}
+    ]
+  },
+  {
+    "category_name": "Snacks and street foods",
+    "name_en": "Fuchka",
+    "name_bn": "ফুচকা",
+    "food_type": "mixed_dish",
+    "food_state": "processed",
+    "cooking_method": "assembled",
+    "verification_status": "pending_review",
+    "aliases": [
+      {"alias": "Phuchka", "language": "en"},
+      {"alias": "ফুচকা", "language": "bn"}
+    ],
+    "servings": [
+      {"label_en": "1 plate (6 pieces)", "label_bn": "১ প্লেট (৬টি)", "unit": "bowl", "quantity": 1, "grams_equivalent": 180, "is_verified_weight": false}
+    ]
+  },
+  {
+    "category_name": "Beverages",
+    "name_en": "Milk tea (Dudh cha)",
+    "name_bn": "দুধ চা",
+    "food_type": "beverage",
+    "food_state": "cooked",
+    "cooking_method": "boiled",
+    "verification_status": "pending_review",
+    "aliases": [
+      {"alias": "Cha", "language": "en"},
+      {"alias": "চা", "language": "bn"}
+    ],
+    "servings": [
+      {"label_en": "1 cup", "label_bn": "১ কাপ", "unit": "cup", "quantity": 1, "grams_equivalent": 150, "is_verified_weight": false}
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+# Copy this file to mobile/android/key.properties and fill in your release keystore values.
+# NEVER commit key.properties, *.jks, or *.keystore files to Git.
+storePassword=CHANGE_ME
+keyPassword=CHANGE_ME
+keyAlias=upload
+storeFile=/absolute/path/to/upload-keystore.jks

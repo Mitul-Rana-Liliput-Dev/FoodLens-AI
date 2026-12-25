@@ -1,0 +1,58 @@
+name: foodlens-ai
+services:
+  - name: api
+    source_dir: backend
+    dockerfile_path: backend/Dockerfile
+    http_port: 8000
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    health_check:
+      http_path: /api/v1/health
+    envs:
+      - key: APP_ENV
+        value: production
+      - key: AI_PROVIDER
+        value: gemini
+      - key: AI_MODEL
+        value: gemini-2.5-flash
+      - key: RATE_LIMIT_REQUESTS_PER_MINUTE
+        value: "120"
+      - key: SUPABASE_URL
+        scope: RUN_TIME
+        type: SECRET
+      - key: SUPABASE_ANON_KEY
+        scope: RUN_TIME
+        type: SECRET
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        scope: RUN_TIME
+        type: SECRET
+      - key: SUPABASE_JWT_SECRET
+        scope: RUN_TIME
+        type: SECRET
+      - key: AI_API_KEY
+        scope: RUN_TIME
+        type: SECRET
+      - key: USDA_API_KEY
+        scope: RUN_TIME
+        type: SECRET
+      - key: CORS_ORIGINS
+        scope: RUN_TIME
+        value: https://admin.yourdomain.com,https://app.yourdomain.com
+  - name: admin
+    source_dir: admin
+    dockerfile_path: admin/Dockerfile
+    http_port: 3000
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    health_check:
+      http_path: /privacy
+    envs:
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        scope: BUILD_AND_RUN_TIME
+        type: SECRET
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        scope: BUILD_AND_RUN_TIME
+        type: SECRET
+      - key: NEXT_PUBLIC_API_BASE_URL
+        scope: BUILD_AND_RUN_TIME
+        value: https://api.yourdomain.com/api/v1
