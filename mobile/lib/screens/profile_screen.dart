@@ -11,28 +11,64 @@ class ProfileScreen extends ConsumerWidget {
 
   Future<void> _editCalorieTarget(BuildContext context, WidgetRef ref) async {
     final ctrl = TextEditingController(text: '2000');
+    String? dialogError;
+    var saving = false;
     await showDialog<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(context.text('Daily Calorie Target', 'দৈনিক ক্যালোরি টার্গেট')),
-        content: TextField(
-          controller: ctrl,
-          keyboardType: TextInputType.number,
-          decoration: const InputDecoration(labelText: 'Calories (kcal)'),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(context.text('Cancel', 'বাতিল'))),
-          FilledButton(
-            onPressed: () async {
-              final kcal = int.tryParse(ctrl.text.trim());
-              if (kcal == null || kcal < 800 || kcal > 10000) return;
-              await ref.read(apiClientProvider).updateMealTargets(dailyCalorieTarget: kcal);
-              ref.invalidate(dailyMealsProvider);
-              if (ctx.mounted) Navigator.pop(ctx);
-            },
-            child: Text(context.text('Save', 'সেভ')),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          title: Text(context.text('Daily Calorie Target', 'দৈনিক ক্যালোরি টার্গেট')),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TextField(
+                controller: ctrl,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(labelText: 'Calories (800 - 10000 kcal)'),
+              ),
+              if (dialogError != null) ...[
+                const SizedBox(height: 8),
+                Text(dialogError!, style: TextStyle(color: Theme.of(ctx).colorScheme.error, fontSize: 12)),
+              ],
+            ],
           ),
-        ],
+          actions: [
+            TextButton(
+              onPressed: saving ? null : () => Navigator.pop(ctx),
+              child: Text(context.text('Cancel', 'বাতিল')),
+            ),
+            FilledButton(
+              onPressed: saving
+                  ? null
+                  : () async {
+                      final kcal = int.tryParse(ctrl.text.trim());
+                      if (kcal == null || kcal < 800 || kcal > 10000) {
+                        setDialogState(() => dialogError = context.text(
+                          'Enter a number between 800 and 10000.',
+                          '৮০০ থেকে ১০০০০-এর মধ্যে সংখ্যা লিখুন।',
+                        ));
+                        return;
+                      }
+                      setDialogState(() {
+                        saving = true;
+                        dialogError = null;
+                      });
+                      try {
+                        await ref.read(apiClientProvider).updateMealTargets(dailyCalorieTarget: kcal);
+                        ref.invalidate(dailyMealsProvider);
+                        if (ctx.mounted) Navigator.pop(ctx);
+                      } catch (e) {
+                        setDialogState(() {
+                          saving = false;
+                          dialogError = e.toString();
+                        });
+                      }
+                    },
+              child: Text(saving ? context.text('Saving...', 'সেভ হচ্ছে...') : context.text('Save', 'সেভ')),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -167,11 +167,16 @@ class FoodLensApiClient {
   }
 
   Future<Map<String, dynamic>> searchFoods(String query) async {
-    final response = await http.get(
-      Uri.parse('$_baseUrl/foods/search?q=${Uri.encodeQueryComponent(query)}'),
-      headers: _headers(),
-    );
-    return Map<String, dynamic>.from(_decode(response) as Map);
+    final trimmed = query.trim();
+    final uri = trimmed.isEmpty
+        ? Uri.parse('$_baseUrl/foods?page_size=30')
+        : Uri.parse('$_baseUrl/foods/search?q=${Uri.encodeQueryComponent(trimmed)}');
+    final response = await http.get(uri, headers: _headers());
+    final decoded = _decode(response);
+    if (decoded is List) {
+      return {'items': decoded};
+    }
+    return Map<String, dynamic>.from(decoded as Map);
   }
 
   Future<Map<String, dynamic>> getFoodDetails(String foodId) async {

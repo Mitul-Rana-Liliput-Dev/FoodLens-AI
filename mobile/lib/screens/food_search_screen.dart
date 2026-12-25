@@ -19,21 +19,29 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
   String? _error;
   List<Map<String, dynamic>> _foods = [];
 
-  Future<void> _search() async {
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() => _search(allowEmpty: true));
+  }
+
+  Future<void> _search({bool allowEmpty = false}) async {
     final q = _queryController.text.trim();
-    if (q.isEmpty) return;
+    if (q.isEmpty && !allowEmpty) return;
     setState(() {
       _loading = true;
       _error = null;
     });
     try {
       final res = await ref.read(apiClientProvider).searchFoods(q);
+      if (!mounted) return;
       setState(() {
         _foods = List<Map<String, dynamic>>.from(
           (res['items'] as List? ?? []).map((e) => Map<String, dynamic>.from(e as Map)),
         );
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() => _error = e.toString());
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -69,7 +77,10 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
     final proteinCtrl = TextEditingController(text: '6');
     final carbsCtrl = TextEditingController(text: '30');
     final fatCtrl = TextEditingController(text: '5');
+    final fiberCtrl = TextEditingController(text: '0');
     var mealType = 'lunch';
+    var saving = false;
+    String? dialogError;
 
     await showDialog<void>(
       context: context,
@@ -87,13 +98,13 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
                 const SizedBox(height: 10),
                 TextField(
                   controller: gramsCtrl,
-                  keyboardType: TextInputType.number,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   decoration: InputDecoration(labelText: context.text('Grams', 'পরিমাণ (গ্রাম)')),
                 ),
                 const SizedBox(height: 10),
                 TextField(
                   controller: kcalCtrl,
-                  keyboardType: TextInputType.number,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   decoration: const InputDecoration(labelText: 'Calories (kcal)'),
                 ),
                 const SizedBox(height: 10),
@@ -102,70 +113,114 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
                     Expanded(
                       child: TextField(
                         controller: proteinCtrl,
-                        keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(labelText: 'Protein (g)'),
+                        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                        decoration: InputDecoration(labelText: context.text('Protein (g)', 'প্রোটিন')),
                       ),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
                       child: TextField(
                         controller: carbsCtrl,
-                        keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(labelText: 'Carbs (g)'),
+                        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                        decoration: InputDecoration(labelText: context.text('Carbs (g)', 'শর্করা')),
                       ),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
                       child: TextField(
                         controller: fatCtrl,
-                        keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(labelText: 'Fat (g)'),
+                        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                        decoration: InputDecoration(labelText: context.text('Fat (g)', 'চর্বি')),
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 10),
+                TextField(
+                  controller: fiberCtrl,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  decoration: InputDecoration(labelText: context.text('Fiber (g, optional)', 'ফাইবার (গ্রাম, ঐচ্ছিক)')),
+                ),
+                const SizedBox(height: 10),
                 DropdownButtonFormField<String>(
                   value: mealType,
                   decoration: InputDecoration(labelText: context.text('Meal', 'সময়')),
-                  items: const [
-                    DropdownMenuItem(value: 'breakfast', child: Text('Breakfast')),
-                    DropdownMenuItem(value: 'lunch', child: Text('Lunch')),
-                    DropdownMenuItem(value: 'dinner', child: Text('Dinner')),
-                    DropdownMenuItem(value: 'snack', child: Text('Snack')),
+                  items: [
+                    DropdownMenuItem(value: 'breakfast', child: Text(context.text('Breakfast', 'সকালের নাস্তা'))),
+                    DropdownMenuItem(value: 'lunch', child: Text(context.text('Lunch', 'দুপুরের খাবার'))),
+                    DropdownMenuItem(value: 'dinner', child: Text(context.text('Dinner', 'রাতের খাবার'))),
+                    DropdownMenuItem(value: 'snack', child: Text(context.text('Snack', 'হালকা নাস্তা'))),
                   ],
                   onChanged: (v) => setDialogState(() => mealType = v ?? 'lunch'),
                 ),
+                if (dialogError != null) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    dialogError!,
+                    style: TextStyle(color: Theme.of(ctx).colorScheme.error, fontSize: 12),
+                  ),
+                ],
               ],
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(context.text('Cancel', 'বাতিল'))),
+            TextButton(
+              onPressed: saving ? null : () => Navigator.pop(ctx),
+              child: Text(context.text('Cancel', 'বাতিল')),
+            ),
             FilledButton(
-              onPressed: () async {
-                if (nameCtrl.text.trim().isEmpty) return;
-                final date = ref.read(selectedDateProvider);
-                await ref.read(apiClientProvider).logMeal(
-                  mealType: mealType,
-                  mealDate: formatDateIso(date),
-                  items: [
-                    {
-                      'food_name_en': nameCtrl.text.trim(),
-                      'grams': double.tryParse(gramsCtrl.text) ?? 100,
-                      'calories_kcal': double.tryParse(kcalCtrl.text) ?? 0,
-                      'protein_g': double.tryParse(proteinCtrl.text) ?? 0,
-                      'carbs_g': double.tryParse(carbsCtrl.text) ?? 0,
-                      'fat_g': double.tryParse(fatCtrl.text) ?? 0,
-                      'nutrition_source': 'manual',
-                    }
-                  ],
-                );
-                ref.invalidate(dailyMealsProvider);
-                ref.invalidate(weeklySummaryProvider);
-                if (ctx.mounted) Navigator.pop(ctx);
-                widget.onMealLogged?.call();
-              },
-              child: Text(context.text('Save', 'সেভ করুন')),
+              onPressed: saving
+                  ? null
+                  : () async {
+                      final foodName = nameCtrl.text.trim();
+                      final grams = double.tryParse(gramsCtrl.text.trim()) ?? 0;
+                      if (foodName.isEmpty) {
+                        setDialogState(() => dialogError = context.text('Enter a food name.', 'খাবারের নাম লিখুন।'));
+                        return;
+                      }
+                      if (grams <= 0) {
+                        setDialogState(() => dialogError = context.text('Grams must be greater than 0.', 'গ্রাম ০-এর বেশি হতে হবে।'));
+                        return;
+                      }
+                      setDialogState(() {
+                        saving = true;
+                        dialogError = null;
+                      });
+                      try {
+                        final date = ref.read(selectedDateProvider);
+                        await ref.read(apiClientProvider).logMeal(
+                          mealType: mealType,
+                          mealDate: formatDateIso(date),
+                          items: [
+                            {
+                              'food_name_en': foodName,
+                              'grams': grams,
+                              'calories_kcal': double.tryParse(kcalCtrl.text.trim()) ?? 0,
+                              'protein_g': double.tryParse(proteinCtrl.text.trim()) ?? 0,
+                              'carbs_g': double.tryParse(carbsCtrl.text.trim()) ?? 0,
+                              'fat_g': double.tryParse(fatCtrl.text.trim()) ?? 0,
+                              'fiber_g': double.tryParse(fiberCtrl.text.trim()) ?? 0,
+                              'nutrition_source': 'manual',
+                            }
+                          ],
+                        );
+                        ref.invalidate(dailyMealsProvider);
+                        ref.invalidate(weeklySummaryProvider);
+                        if (ctx.mounted) Navigator.pop(ctx);
+                        if (mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(context.text('Meal added!', 'খাবার যোগ করা হয়েছে!'))),
+                          );
+                        }
+                        widget.onMealLogged?.call();
+                      } catch (e) {
+                        setDialogState(() {
+                          saving = false;
+                          dialogError = e.toString();
+                        });
+                      }
+                    },
+              child: Text(saving ? context.text('Saving...', 'সেভ হচ্ছে...') : context.text('Save', 'সেভ করুন')),
             ),
           ],
         ),
@@ -180,11 +235,12 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
       appBar: AppBar(
         title: Text(context.text('Food Database', 'খাবারের তালিকা')),
         actions: [
-          TextButton.icon(
+          FilledButton.tonalIcon(
             onPressed: _openManualLogDialog,
-            icon: const Icon(Icons.add),
-            label: Text(context.text('Custom', 'কাস্টম')),
+            icon: const Icon(Icons.add, size: 18),
+            label: Text(context.text('Add Custom', 'নিজে যোগ করুন')),
           ),
+          const SizedBox(width: 8),
         ],
       ),
       body: Padding(
@@ -197,7 +253,7 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
                   child: TextField(
                     controller: _queryController,
                     textInputAction: TextInputAction.search,
-                    onSubmitted: (_) => _search(),
+                    onSubmitted: (_) => _search(allowEmpty: true),
                     decoration: InputDecoration(
                       hintText: context.text('Search rice, dal, মাছ, রুটি...', 'ভাত, ডাল, মাছ, রুটি খুঁজুন...'),
                       prefixIcon: const Icon(Icons.search),
@@ -206,7 +262,7 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
                 ),
                 const SizedBox(width: 8),
                 FilledButton(
-                  onPressed: _loading ? null : _search,
+                  onPressed: _loading ? null : () => _search(allowEmpty: true),
                   child: Text(context.text('Search', 'খুঁজুন')),
                 ),
               ],
@@ -227,7 +283,7 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
                           Text(
                             context.text(
                               'Search verified foods or add a custom meal.',
-                              'যাচাইকৃত খাবার খুঁজুন অথবা কাস্টম খাবার যোগ করুন।',
+                              'যাচাইকৃত খাবার খুঁজুন অথবা নিজে কাস্টম খাবার যোগ করুন।',
                             ),
                             textAlign: TextAlign.center,
                           ),
@@ -279,8 +335,9 @@ class _FoodDetailLogSheetState extends ConsumerState<_FoodDetailLogSheet> {
   final _gramsController = TextEditingController(text: '100');
   String _mealType = 'lunch';
   bool _saving = false;
+  String? _sheetError;
 
-  double _per100g(String code) {
+  double? _per100g(String code) {
     final list = widget.food['nutrients'] as List? ?? [];
     for (final entry in list) {
       final map = entry as Map;
@@ -289,18 +346,20 @@ class _FoodDetailLogSheetState extends ConsumerState<_FoodDetailLogSheet> {
         return (map['value_per_100g'] as num).toDouble();
       }
     }
-    return 0.0;
+    return null;
   }
 
   @override
   Widget build(BuildContext context) {
     final grams = double.tryParse(_gramsController.text) ?? 100.0;
     final factor = grams / 100.0;
-    final kcal = _per100g('ENERC_KCAL') * factor;
-    final protein = _per100g('PROCNT') * factor;
-    final carbs = _per100g('CHOCDF') * factor;
-    final fat = _per100g('FAT') * factor;
-    final fiber = _per100g('FIBTG') * factor;
+    final kcal = (_per100g('ENERC_KCAL') ?? 0) * factor;
+    final protein = (_per100g('PROCNT') ?? 0) * factor;
+    final carbs = (_per100g('CHOCDF') ?? 0) * factor;
+    final fat = (_per100g('FAT') ?? 0) * factor;
+    final fiber = (_per100g('FIBTG') ?? 0) * factor;
+    final sugar = _per100g('SUGAR');
+    final sodium = _per100g('NA');
     final servings = List<Map<String, dynamic>>.from(
       (widget.food['servings'] as List? ?? []).map((e) => Map<String, dynamic>.from(e as Map)),
     );
@@ -317,13 +376,19 @@ class _FoodDetailLogSheetState extends ConsumerState<_FoodDetailLogSheet> {
           ),
           const SizedBox(height: 8),
           Text(
-            '${kcal.round()} kcal · P ${protein.toStringAsFixed(1)}g · C ${carbs.toStringAsFixed(1)}g · F ${fat.toStringAsFixed(1)}g',
+            '${kcal.round()} kcal · P ${protein.toStringAsFixed(1)}g · C ${carbs.toStringAsFixed(1)}g · F ${fat.toStringAsFixed(1)}g · Fiber ${fiber.toStringAsFixed(1)}g',
             style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Sugar: ${sugar == null ? 'Missing' : '${(sugar * factor).toStringAsFixed(1)}g'} · Sodium: ${sodium == null ? 'Missing' : '${(sodium * factor).round()}mg'}',
+            style: Theme.of(context).textTheme.bodySmall,
           ),
           if (servings.isNotEmpty) ...[
             const SizedBox(height: 12),
             Wrap(
               spacing: 8,
+              runSpacing: 6,
               children: servings
                   .where((s) => s['grams_equivalent'] != null)
                   .map(
@@ -345,7 +410,7 @@ class _FoodDetailLogSheetState extends ConsumerState<_FoodDetailLogSheet> {
               Expanded(
                 child: TextField(
                   controller: _gramsController,
-                  keyboardType: TextInputType.number,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   onChanged: (_) => setState(() {}),
                   decoration: InputDecoration(labelText: context.text('Grams', 'গ্রাম')),
                 ),
@@ -355,17 +420,21 @@ class _FoodDetailLogSheetState extends ConsumerState<_FoodDetailLogSheet> {
                 child: DropdownButtonFormField<String>(
                   value: _mealType,
                   decoration: InputDecoration(labelText: context.text('Meal', 'সময়')),
-                  items: const [
-                    DropdownMenuItem(value: 'breakfast', child: Text('Breakfast')),
-                    DropdownMenuItem(value: 'lunch', child: Text('Lunch')),
-                    DropdownMenuItem(value: 'dinner', child: Text('Dinner')),
-                    DropdownMenuItem(value: 'snack', child: Text('Snack')),
+                  items: [
+                    DropdownMenuItem(value: 'breakfast', child: Text(context.text('Breakfast', 'সকালের নাস্তা'))),
+                    DropdownMenuItem(value: 'lunch', child: Text(context.text('Lunch', 'দুপুরের খাবার'))),
+                    DropdownMenuItem(value: 'dinner', child: Text(context.text('Dinner', 'রাতের খাবার'))),
+                    DropdownMenuItem(value: 'snack', child: Text(context.text('Snack', 'হালকা নাস্তা'))),
                   ],
                   onChanged: (v) => setState(() => _mealType = v ?? 'lunch'),
                 ),
               ),
             ],
           ),
+          if (_sheetError != null) ...[
+            const SizedBox(height: 10),
+            Text(_sheetError!, style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: 12)),
+          ],
           const SizedBox(height: 16),
           SizedBox(
             width: double.infinity,
@@ -373,28 +442,44 @@ class _FoodDetailLogSheetState extends ConsumerState<_FoodDetailLogSheet> {
               onPressed: _saving
                   ? null
                   : () async {
-                      setState(() => _saving = true);
-                      final date = ref.read(selectedDateProvider);
-                      await ref.read(apiClientProvider).logMeal(
-                        mealType: _mealType,
-                        mealDate: formatDateIso(date),
-                        items: [
-                          {
-                            'food_id': widget.food['id'].toString(),
-                            'food_name_en': widget.food['name_en'].toString(),
-                            'food_name_bn': widget.food['name_bn']?.toString(),
-                            'grams': grams,
-                            'calories_kcal': double.parse(kcal.toStringAsFixed(1)),
-                            'protein_g': double.parse(protein.toStringAsFixed(1)),
-                            'carbs_g': double.parse(carbs.toStringAsFixed(1)),
-                            'fat_g': double.parse(fat.toStringAsFixed(1)),
-                            'fiber_g': double.parse(fiber.toStringAsFixed(1)),
-                            'nutrition_source': 'verified_database',
-                          }
-                        ],
-                      );
-                      if (context.mounted) Navigator.pop(context);
-                      widget.onLogged();
+                      if (grams <= 0) {
+                        setState(() => _sheetError = context.text('Grams must be greater than 0.', 'গ্রাম ০-এর বেশি হতে হবে।'));
+                        return;
+                      }
+                      setState(() {
+                        _saving = true;
+                        _sheetError = null;
+                      });
+                      try {
+                        final date = ref.read(selectedDateProvider);
+                        await ref.read(apiClientProvider).logMeal(
+                          mealType: _mealType,
+                          mealDate: formatDateIso(date),
+                          items: [
+                            {
+                              'food_id': widget.food['id'].toString(),
+                              'food_name_en': widget.food['name_en'].toString(),
+                              'food_name_bn': widget.food['name_bn']?.toString(),
+                              'grams': grams,
+                              'calories_kcal': double.parse(kcal.toStringAsFixed(1)),
+                              'protein_g': double.parse(protein.toStringAsFixed(1)),
+                              'carbs_g': double.parse(carbs.toStringAsFixed(1)),
+                              'fat_g': double.parse(fat.toStringAsFixed(1)),
+                              'fiber_g': double.parse(fiber.toStringAsFixed(1)),
+                              'nutrition_source': 'verified_database',
+                            }
+                          ],
+                        );
+                        if (context.mounted) Navigator.pop(context);
+                        widget.onLogged();
+                      } catch (e) {
+                        if (mounted) {
+                          setState(() {
+                            _saving = false;
+                            _sheetError = e.toString();
+                          });
+                        }
+                      }
                     },
               child: Text(_saving ? context.text('Logging...', 'সেভ হচ্ছে...') : context.text('Add to Meal', 'যোগ করুন')),
             ),
